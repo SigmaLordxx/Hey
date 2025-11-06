@@ -1,0 +1,450 @@
+
+:root{
+    --bg1: #fff8fb;
+    --bg2: #fff3e8;
+    --accent: #ff8fb1;
+    --accent2: #ffd28f;
+    --muted: #8b6b7a;
+    --card: #ffffff;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 8px 24px rgba(131, 97, 112, 0.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(circle at 10% 10%, #fff2f8 0%, transparent 8%),
+                            radial-gradient(circle at 90% 90%, #fff7ee 0%, transparent 8%),
+                            linear-gradient(135deg, var(--bg1), var(--bg2));
+    color:#4a2d3a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:36px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+    border-radius:20px;
+    padding:28px;
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+}
+.logo{
+    width:72px;
+    height:72px;
+    border-radius:20px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--accent),#ffd0a6);
+    box-shadow:0 6px 18px rgba(255,139,153,0.18), inset 0 -6px 12px rgba(255,255,255,0.2);
+    font-family:"Baloo 2", serif;
+    font-size:28px;
+    color:white;
+    transform:rotate(-8deg);
+}
+h1{font-family:"Baloo 2", sans-serif; font-size:28px; margin:0; color:#5b2b3a;}
+p.lead{margin:0; color:var(--muted); font-size:14px;}
+
+.top-actions{
+    margin-left:auto;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.bake-btn{
+    background: linear-gradient(180deg,var(--accent),#ff6f9f);
+    border:none;
+    padding:10px 14px;
+    color:white;
+    font-weight:700;
+    border-radius:12px;
+    box-shadow: 0 8px 18px rgba(255,111,159,0.18);
+    cursor:pointer;
+    font-family:"Baloo 2";
+}
+
+main{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+    align-items:start;
+    margin-top:18px;
+}
+
+/* Left: content */
+.hero{
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+    border-radius:16px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.6);
+}
+.hero-top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+}
+.hero-illustration{
+    width:88px;
+    height:88px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#fff2f8,#fff8ec);
+    display:grid;
+    place-items:center;
+    box-shadow: 0 8px 20px rgba(170,120,140,0.08);
+}
+.hero-illustration svg{width:60px;height:60px}
+
+.cards{
+    display:grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap:12px;
+    margin-top:14px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:12px;
+    padding:12px;
+    box-shadow: 0 6px 16px rgba(120,80,100,0.06);
+    border:1px solid rgba(0,0,0,0.03);
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.card svg{width:48px;height:48px;flex-shrink:0}
+.card h3{margin:0;font-size:15px;font-weight:600}
+.card p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+/* Right: sidebar */
+.sidebar{
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+    border-radius:14px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.6);
+}
+.section-title{
+    font-size:13px;
+    font-weight:700;
+    color:#6a3140;
+    margin:0 0 8px 0;
+    font-family:"Baloo 2";
+}
+
+.recipe{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:10px;
+    padding:8px;
+    border-radius:10px;
+    transition:transform .18s ease, box-shadow .18s;
+}
+.recipe:hover{transform:translateY(-6px); box-shadow: 0 10px 22px rgba(120,70,100,0.08)}
+.pill{
+    min-width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff,#fff8f6);display:grid;place-items:center;
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,0.03);
+}
+.recipe h4{margin:0;font-size:14px}
+.muted{font-size:12px;color:var(--muted);margin-top:4px}
+
+footer{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* confetti/sprinkle animation helper */
+.sprinkle{
+    position:fixed;
+    pointer-events:none;
+    left:0;top:0;
+    width:6px;height:10px;border-radius:2px;
+    transform:translate3d(0,0,0);
+    animation:fall 900ms ease-in forwards;
+    z-index:9999;
+    mix-blend-mode:screen;
+}
+@keyframes fall{
+    0%{opacity:1; transform:translateY(0) rotate(0deg) scale(1)}
+    100%{opacity:0; transform:translateY(420px) rotate(360deg) scale(.8)}
+}
+
+/* responsive */
+@media (max-width:900px){
+    main{grid-template-columns:1fr; padding-bottom:6px}
+    .top-actions{display:none}
+}
+``` ````
+
+## index.html change
+In the `<head>` of `index.html` replace the large `<style>...</style>` block with a stylesheet link (or add this link if you prefer to keep the inline styles for now):
+
+```html
+<link rel="stylesheet" href="styles.css">
+```
+
+Place it after the Google Fonts link so fonts are available to the sheet.
+
+## How to test
+- Save the new `styles.css` to `/workspaces/Hey/styles.css`.
+- Remove the inline `<style>` block from `index.html` to avoid duplication (or keep it removed).
+- Open `index.html` in a browser. On Linux you can run:
+```bash
+xdg-open index.html
+```
+or use VS Code Live Server.
+
+## Notes / next steps
+- I copied the full inline style rules into `styles.css` so visual parity is preserved.
+- If you'd like, I can:
+  - Update `index.html` for you (move the styles and remove the inline block).
+  - Split the CSS into smaller files (theme/components).
+  - Add a small build step (PostCSS) or a minified version for production.
+
+Tell me if you want me to produce the updated `index.html` (I can paste the exact head snippet to replace) or to make other refinements.// filepath: /workspaces/Hey/styles.css
+/* Styles for Sweet & Cute Baking page
+   Move the large inline <style> block from index.html here,
+   then remove that <style> block and add the <link> shown below.
+*/
+
+:root{
+    --bg1: #fff8fb;
+    --bg2: #fff3e8;
+    --accent: #ff8fb1;
+    --accent2: #ffd28f;
+    --muted: #8b6b7a;
+    --card: #ffffff;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 8px 24px rgba(131, 97, 112, 0.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(circle at 10% 10%, #fff2f8 0%, transparent 8%),
+                            radial-gradient(circle at 90% 90%, #fff7ee 0%, transparent 8%),
+                            linear-gradient(135deg, var(--bg1), var(--bg2));
+    color:#4a2d3a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:36px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+    border-radius:20px;
+    padding:28px;
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+}
+.logo{
+    width:72px;
+    height:72px;
+    border-radius:20px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--accent),#ffd0a6);
+    box-shadow:0 6px 18px rgba(255,139,153,0.18), inset 0 -6px 12px rgba(255,255,255,0.2);
+    font-family:"Baloo 2", serif;
+    font-size:28px;
+    color:white;
+    transform:rotate(-8deg);
+}
+h1{font-family:"Baloo 2", sans-serif; font-size:28px; margin:0; color:#5b2b3a;}
+p.lead{margin:0; color:var(--muted); font-size:14px;}
+
+.top-actions{
+    margin-left:auto;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.bake-btn{
+    background: linear-gradient(180deg,var(--accent),#ff6f9f);
+    border:none;
+    padding:10px 14px;
+    color:white;
+    font-weight:700;
+    border-radius:12px;
+    box-shadow: 0 8px 18px rgba(255,111,159,0.18);
+    cursor:pointer;
+    font-family:"Baloo 2";
+}
+
+main{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+    align-items:start;
+    margin-top:18px;
+}
+
+/* Left: content */
+.hero{
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+    border-radius:16px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.6);
+}
+.hero-top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+}
+.hero-illustration{
+    width:88px;
+    height:88px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#fff2f8,#fff8ec);
+    display:grid;
+    place-items:center;
+    box-shadow: 0 8px 20px rgba(170,120,140,0.08);
+}
+.hero-illustration svg{width:60px;height:60px}
+
+.cards{
+    display:grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap:12px;
+    margin-top:14px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:12px;
+    padding:12px;
+    box-shadow: 0 6px 16px rgba(120,80,100,0.06);
+    border:1px solid rgba(0,0,0,0.03);
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.card svg{width:48px;height:48px;flex-shrink:0}
+.card h3{margin:0;font-size:15px;font-weight:600}
+.card p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+/* Right: sidebar */
+.sidebar{
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+    border-radius:14px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.6);
+}
+.section-title{
+    font-size:13px;
+    font-weight:700;
+    color:#6a3140;
+    margin:0 0 8px 0;
+    font-family:"Baloo 2";
+}
+
+.recipe{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:10px;
+    padding:8px;
+    border-radius:10px;
+    transition:transform .18s ease, box-shadow .18s;
+}
+.recipe:hover{transform:translateY(-6px); box-shadow: 0 10px 22px rgba(120,70,100,0.08)}
+.pill{
+    min-width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff,#fff8f6);display:grid;place-items:center;
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,0.03);
+}
+.recipe h4{margin:0;font-size:14px}
+.muted{font-size:12px;color:var(--muted);margin-top:4px}
+
+footer{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* confetti/sprinkle animation helper */
+.sprinkle{
+    position:fixed;
+    pointer-events:none;
+    left:0;top:0;
+    width:6px;height:10px;border-radius:2px;
+    transform:translate3d(0,0,0);
+    animation:fall 900ms ease-in forwards;
+    z-index:9999;
+    mix-blend-mode:screen;
+}
+@keyframes fall{
+    0%{opacity:1; transform:translateY(0) rotate(0deg) scale(1)}
+    100%{opacity:0; transform:translateY(420px) rotate(360deg) scale(.8)}
+}
+
+/* responsive */
+@media (max-width:900px){
+    main{grid-template-columns:1fr; padding-bottom:6px}
+    .top-actions{display:none}
+}
+``` ````
+
+## index.html change
+In the `<head>` of `index.html` replace the large `<style>...</style>` block with a stylesheet link (or add this link if you prefer to keep the inline styles for now):
+
+```html
+<link rel="stylesheet" href="styles.css">
+```
+
+Place it after the Google Fonts link so fonts are available to the sheet.
+
+## How to test
+- Save the new `styles.css` to `/workspaces/Hey/styles.css`.
+- Remove the inline `<style>` block from `index.html` to avoid duplication (or keep it removed).
+- Open `index.html` in a browser. On Linux you can run:
+```bash
+xdg-open index.html
+```
+or use VS Code Live Server.
+
+## Notes / next steps
+- I copied the full inline style rules into `styles.css` so visual parity is preserved.
+- If you'd like, I can:
+  - Update `index.html` for you (move the styles and remove the inline block).
+  - Split the CSS into smaller files (theme/components).
+  - Add a small build step (PostCSS) or a minified version for production.
+
+Tell me if you want me to produce the updated `index.html` (I can paste the exact head snippet to replace) or to make other refinements.

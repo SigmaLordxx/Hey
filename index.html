@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sweet & Cute Baking</title>
+
+    <!-- Cute rounded font -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg1: #fff8fb;
+            --bg2: #fff3e8;
+            --accent: #ff8fb1;
+            --accent2: #ffd28f;
+            --muted: #8b6b7a;
+            --card: #ffffff;
+            --glass: rgba(255,255,255,0.6);
+            --shadow: 0 8px 24px rgba(131, 97, 112, 0.12);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: radial-gradient(circle at 10% 10%, #fff2f8 0%, transparent 8%),
+                                    radial-gradient(circle at 90% 90%, #fff7ee 0%, transparent 8%),
+                                    linear-gradient(135deg, var(--bg1), var(--bg2));
+            color:#4a2d3a;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            padding:36px;
+            display:flex;
+            align-items:flex-start;
+            justify-content:center;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+            border-radius:20px;
+            padding:28px;
+            box-shadow:var(--shadow);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        header{
+            display:flex;
+            gap:16px;
+            align-items:center;
+            margin-bottom:18px;
+        }
+        .logo{
+            width:72px;
+            height:72px;
+            border-radius:20px;
+            display:grid;
+            place-items:center;
+            background:linear-gradient(135deg,var(--accent),#ffd0a6);
+            box-shadow:0 6px 18px rgba(255,139,153,0.18), inset 0 -6px 12px rgba(255,255,255,0.2);
+            font-family:"Baloo 2", serif;
+            font-size:28px;
+            color:white;
+            transform:rotate(-8deg);
+        }
+        h1{font-family:"Baloo 2", sans-serif; font-size:28px; margin:0; color:#5b2b3a;}
+        p.lead{margin:0; color:var(--muted); font-size:14px;}
+
+        .top-actions{
+            margin-left:auto;
+            display:flex;
+            gap:10px;
+            align-items:center;
+        }
+        .bake-btn{
+            background: linear-gradient(180deg,var(--accent),#ff6f9f);
+            border:none;
+            padding:10px 14px;
+            color:white;
+            font-weight:700;
+            border-radius:12px;
+            box-shadow: 0 8px 18px rgba(255,111,159,0.18);
+            cursor:pointer;
+            font-family:"Baloo 2";
+        }
+
+        main{
+            display:grid;
+            grid-template-columns: 1fr 360px;
+            gap:22px;
+            align-items:start;
+            margin-top:18px;
+        }
+
+        /* Left: content */
+        .hero{
+            background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+            border-radius:16px;
+            padding:18px;
+            box-shadow:var(--shadow);
+            border:1px solid rgba(255,255,255,0.6);
+        }
+        .hero-top{
+            display:flex;
+            gap:14px;
+            align-items:center;
+        }
+        .hero-illustration{
+            width:88px;
+            height:88px;
+            border-radius:14px;
+            background:linear-gradient(135deg,#fff2f8,#fff8ec);
+            display:grid;
+            place-items:center;
+            box-shadow: 0 8px 20px rgba(170,120,140,0.08);
+        }
+        .hero-illustration svg{width:60px;height:60px}
+
+        .cards{
+            display:grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap:12px;
+            margin-top:14px;
+        }
+
+        .card{
+            background:var(--card);
+            border-radius:12px;
+            padding:12px;
+            box-shadow: 0 6px 16px rgba(120,80,100,0.06);
+            border:1px solid rgba(0,0,0,0.03);
+            display:flex;
+            gap:10px;
+            align-items:center;
+        }
+        .card svg{width:48px;height:48px;flex-shrink:0}
+        .card h3{margin:0;font-size:15px;font-weight:600}
+        .card p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+        /* Right: sidebar */
+        .sidebar{
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+            border-radius:14px;
+            padding:14px;
+            box-shadow:var(--shadow);
+            border:1px solid rgba(255,255,255,0.6);
+        }
+        .section-title{
+            font-size:13px;
+            font-weight:700;
+            color:#6a3140;
+            margin:0 0 8px 0;
+            font-family:"Baloo 2";
+        }
+
+        .recipe{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            margin-bottom:10px;
+            padding:8px;
+            border-radius:10px;
+            transition:transform .18s ease, box-shadow .18s;
+        }
+        .recipe:hover{transform:translateY(-6px); box-shadow: 0 10px 22px rgba(120,70,100,0.08)}
+        .pill{
+            min-width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff,#fff8f6);display:grid;place-items:center;
+            box-shadow:inset 0 -6px 10px rgba(0,0,0,0.03);
+        }
+        .recipe h4{margin:0;font-size:14px}
+        .muted{font-size:12px;color:var(--muted);margin-top:4px}
+
+        footer{
+            margin-top:18px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        /* confetti/sprinkle animation helper */
+        .sprinkle{
+            position:fixed;
+            pointer-events:none;
+            left:0;top:0;
+            width:6px;height:10px;border-radius:2px;
+            transform:translate3d(0,0,0);
+            animation:fall 900ms ease-in forwards;
+            z-index:9999;
+            mix-blend-mode:screen;
+        }
+        @keyframes fall{
+            0%{opacity:1; transform:translateY(0) rotate(0deg) scale(1)}
+            100%{opacity:0; transform:translateY(420px) rotate(360deg) scale(.8)}
+        }
+
+        /* responsive */
+        @media (max-width:900px){
+            main{grid-template-columns:1fr; padding-bottom:6px}
+            .top-actions{display:none}
+        }
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <header>
+            <div class="logo">B♥ke</div>
+            <div>
+                <h1>Sweet & Cute Baking</h1>
+                <p class="lead">Tiny treats, big smiles — recipes, tips, and adorable inspiration.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="bake-btn" id="bakeBtn" aria-label="Bake a treat">Bake! 🧁</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-top">
+                    <div class="hero-illustration" aria-hidden="true">
+                        <!-- cute cupcake SVG -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="26" width="52" height="10" rx="4" fill="#ffd28f"/>
+                            <path d="M14 26c0-6.627 5.373-12 12-12s12 5.373 12 12" fill="#ff8fb1"/>
+                            <path d="M30 14c2.761 0 5 2.239 5 5h-10c0-2.761 2.239-5 5-5z" fill="#fff"/>
+                            <circle cx="30" cy="18" r="1.8" fill="#ffdaea"/>
+                            <path d="M16 36h32v6a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4v-6z" fill="#ffe6d1"/>
+                            <path d="M26 18c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4z" fill="#ffcae0" opacity="0.6"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2 id="hero-title" style="margin:0;font-size:18px;font-family:'Baloo 2'">Today's cozy picks</h2>
+                        <p class="muted">Simple sweets you can make in under 30 minutes.</p>
+                    </div>
+                </div>
+
+                <div class="cards" aria-hidden="false">
+                    <article class="card">
+                        <!-- whisk SVG -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44 44c6-6 12-22 4-26-7.5-4-14 6-18 14-4 8-10 18-2 26" stroke="#ff8fb1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 56c10 0 20-8 28-20" stroke="#ffd28f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div>
+                            <h3>5-Minute Whisk Cake</h3>
+                            <p>Super soft, no-fuss vanilla sponge.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <!-- macaron SVG -->
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="32" cy="26" rx="20" ry="12" fill="#ffd1e6"/>
+                            <rect x="12" y="28" width="40" height="10" rx="6" fill="#fff5f8"/>
+                            <ellipse cx="32" cy="44" rx="20" ry="8" fill="#ffe6d1"/>
+                        </svg>
+                        <div>
+                            <h3>Mini Macarons</h3>
+                            <p>Crunchy shells, pillowy center.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <!-- cookie -->
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="32" r="20" fill="#ffdca6"/>
+                            <circle cx="26" cy="28" r="2.4" fill="#7a3b3b"/>
+                            <circle cx="38" cy="36" r="2.4" fill="#7a3b3b"/>
+                            <circle cx="30" cy="40" r="2.4" fill="#7a3b3b"/>
+                        </svg>
+                        <div>
+                            <h3>Chunky Choco Cookies</h3>
+                            <p>Chewy center with gooey chips.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <!-- tea -->
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 22h32v16a10 10 0 0 1-10 10H24A10 10 0 0 1 14 38V22z" fill="#fffdfa"/>
+                            <rect x="18" y="18" width="20" height="6" rx="3" fill="#ffeef6"/>
+                            <path d="M46 28a6 6 0 1 1 0 12" stroke="#ffd28f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                        <div>
+                            <h3>Herbal Sip</h3>
+                            <p>Chamomile & honey comfort cup.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <aside class="sidebar" aria-labelledby="sidebar-title">
+                <h3 id="sidebar-title" class="section-title">Tiny Recipes</h3>
+
+                <div class="recipe" role="article">
+                    <div class="pill" aria-hidden="true">
+                        <!-- small heart -->
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ff8fb1" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.6-9-8c-1.7-2.7.2-6 3.5-6 1.7 0 3.2 1 4.5 2.7C12.8 10.1 14.3 9 16 9c3.3 0 5.2 3.3 3.5 6-2 3.4-9 8-9 8z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Cloud Cookies</h4>
+                        <div class="muted">Eggless, melt-in-mouth</div>
+                    </div>
+                </div>
+
+                <div class="recipe" role="article">
+                    <div class="pill" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffd28f" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a6 6 0 0 0-6 6v2H4a2 2 0 0 0-2 2v2h20v-2a2 2 0 0 0-2-2h-2V8a6 6 0 0 0-6-6z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Honey Drop Buns</h4>
+                        <div class="muted">Soft rolls with sweet glaze</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px">
+                    <h3 class="section-title">Cute Tips</h3>
+                    <ul style="margin:8px 0 0 16px;color:var(--muted);line-height:1.6">
+                        <li>Use room-temp butter for fluffy cakes.</li>
+                        <li>Sprinkles last longer in a dry jar.</li>
+                        <li>Smile — baking tastes better with joy.</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <div>Made with sugar & smiles 🩷</div>
+            <div style="font-size:12px;color:var(--muted)">© Tiny Bakery</div>
+        </footer>
+    </div>
+
+    <script>
+        // Confetti-like sprinkles when "Bake!" clicked
+        const bakeBtn = document.getElementById('bakeBtn');
+        const colors = ['#ff8fb1','#ffd28f','#ffd1e6','#a6ffda','#ffc3a6','#fff18a'];
+
+        function makeSprinkle(x, y){
+            const s = document.createElement('span');
+            s.className = 'sprinkle';
+            s.style.left = x + 'px';
+            s.style.top = y + 'px';
+            s.style.background = colors[Math.floor(Math.random()*colors.length)];
+            s.style.width = Math.floor(4 + Math.random()*8) + 'px';
+            s.style.height = Math.floor(6 + Math.random()*12) + 'px';
+            s.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+            s.style.transform = `translate3d(0,0,0) rotate(${Math.random()*360}deg)`;
+            s.style.opacity = '1';
+            document.body.appendChild(s);
+            setTimeout(()=> s.remove(), 1200);
+        }
+
+        bakeBtn.addEventListener('click', (e)=>{
+            const rect = bakeBtn.getBoundingClientRect();
+            for(let i=0;i<18;i++){
+                setTimeout(()=> {
+                    const x = rect.left + rect.width/2 + (Math.random()*140 - 70);
+                    const y = rect.top + rect.height/2 + (Math.random()*40 - 20);
+                    makeSprinkle(x,y);
+                }, i*24);
+            }
+            // friendly focus/feedback
+            bakeBtn.animate([{transform:'scale(1)'},{transform:'scale(0.98)'},{transform:'scale(1)'}], {duration:260});
+        });
+    </script>
+</body>
+</html>
